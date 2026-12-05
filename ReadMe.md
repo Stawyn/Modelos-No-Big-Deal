@@ -1,4 +1,21 @@
-# 🕵️ No Big Deal (Roblox) - Head Detection Model
+# RF-DETR Nano object detection study
+
+This repository records a single-class computer vision experiment trained with Roboflow. The original dataset contains in-game screenshots from Roblox; the model is specific to that domain.
+
+## Published evidence
+
+| Artifact | What it contains |
+| --- | --- |
+| [Examples](Exemplos/) | Three screenshots showing the original experiment |
+| [PyTorch checkpoint](Modelos/best.pt) | Training checkpoint artifact |
+| [ONNX export](Modelos/best.onnx) | Model exported for ONNX runtimes |
+| [TensorRT engine](Modelos/best.engine) | Serialized TensorRT artifact |
+
+The original notes report **93.9% mAP@50**, **93.4% precision**, and **92.5% recall** for validation, from a dataset of 4,136 images with 828 assigned to validation. These are reported training-platform measurements. This repository does not include the underlying split files, training logs, or an evaluation script. Independent reproduction, runtime compatibility, and inference latency have not been established here.
+
+## Original project notes (Portuguese)
+
+## 🕵️ No Big Deal (Roblox) - Head Detection Model
 
 ![Roboflow](https://img.shields.io/badge/Roboflow-Model-purple)
 ![Model](https://img.shields.io/badge/Model-RF--DETR%20(Nano)-blue)
