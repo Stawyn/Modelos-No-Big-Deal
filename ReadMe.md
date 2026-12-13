@@ -1,53 +1,42 @@
-# 🕵️ No Big Deal (Roblox) - Head Detection Model
+![No Big Deal · Avatar head detection with RF-DETR Nano](.github/readme/cv.svg)
 
-![Roboflow](https://img.shields.io/badge/Roboflow-Model-purple)
-![Model](https://img.shields.io/badge/Model-RF--DETR%20(Nano)-blue)
-![Status](https://img.shields.io/badge/Status-Active-success)
+I trained **RF-DETR Nano** in [Roboflow](https://roboflow.com/) to locate avatars’ heads in screenshots from [No Big Deal on Roblox](https://www.roblox.com/games/18112334178/No-Big-Deal). The model predicts a bounding box for one class, `cabeca`.
 
-Este repositório contém um modelo de Visão Computacional treinado para detectar a classe `cabeca` (cabeça dos jogadores) dentro do jogo **No Big Deal** no Roblox.
+## Validation results
 
-O projeto foi desenvolvido e treinado utilizando a plataforma [Roboflow](https://roboflow.com).
+| mAP@50 | Precision | Recall |
+| :---: | :---: | :---: |
+| **93.9%** | **93.4%** | **92.5%** |
 
-## 👀 Preview / Exemplos
-Abaixo estão exemplos do modelo em funcionamento. As imagens originais podem ser encontradas na pasta [`Exemplos`](./Exemplos) deste repositório.
+These are the reported validation metrics for **TreinamentoFinal · v9** on **828 images**. The split also includes 412 held-out test images. Scores for that test set are not reported here.
 
-### Detecção em Jogo
-![Exemplo de Detecção 1](Exemplos/Screenshot_3.png)
+## What the model sees
 
-![Exemplo de Detecção 2](Exemplos/Screenshot_4.png)
+![Example of predicted boxes around avatar heads in a Roblox screenshot](Exemplos/Screenshot_3.png)
 
-![Exemplo de Detecção 3](Exemplos/Screenshot_5.png)
+[Second example](Exemplos/Screenshot_4.png) &nbsp; · &nbsp; [Third example](Exemplos/Screenshot_5.png) &nbsp; · &nbsp; [Browse all screenshots](Exemplos/)
+
+## Dataset
+
+I used **4,136 screenshots**. The preprocessing pipeline applied auto-orientation, resized the frames to **640 × 345** and converted them to grayscale.
+
+| Split | Images | Purpose |
+| :--- | ---: | :--- |
+| Training | 2,896 | Fit the model |
+| Validation | 828 | Measure performance during development |
+| Test | 412 | Reserve images for a separate evaluation |
+
+The [model directory](Modelos/) contains the `.pt`, `.onnx` and `.engine` files. The [examples](Exemplos/) let you inspect the predictions without running a model.
+
+<details>
+<summary><strong>Em português</strong></summary>
+
+Treinei o **RF-DETR Nano** para localizar a cabeça de avatares em imagens do jogo No Big Deal. A classe se chama `cabeca`. Das 4.136 imagens, usei 2.896 para treino, 828 para validação e 412 para teste.
+
+Na validação, a versão 9 atingiu **93,9% de mAP@50**, **93,4% de precisão** e **92,5% de revocação**. Os exemplos acima mostram as detecções no próprio jogo.
+
+</details>
 
 ---
 
-## 🎮 Sobre o Jogo
-**Nome:** No Big Deal  
-**Plataforma:** Roblox  
-**Link do Jogo:** [Jogar Agora](https://www.roblox.com/games/18112334178/No-Big-Deal)
-
-## 📊 Desempenho do Modelo (v9)
-
-O modelo "TreinamentoFinal" (v9) apresentou resultados de alta precisão nos testes de validação.
-
-| Métrica | Valor | Descrição |
-| :--- | :---: | :--- |
-| **mAP@50** | **93.9%** | Precisão Média (Mean Average Precision) |
-| **Precision** | **93.4%** | Taxa de acerto nas detecções positivas |
-| **Recall** | **92.5%** | Capacidade de encontrar todas as ocorrências |
-
-> **Nota:** O modelo utiliza a arquitetura **RF-DETR (Nano)**, otimizada para inferência rápida.
-
-## 📷 Detalhes do Dataset
-
-*   **Total de Imagens:** 4.136
-*   **Classes:** `cabeca`
-*   **Distribuição:**
-    *   Treino: 70% (2.896 imagens)
-    *   Validação: 20% (828 imagens)
-    *   Teste: 10% (412 imagens)
-
-### Pré-processamento
-As imagens foram submetidas aos seguintes processos antes do treinamento:
-1.  **Auto-Orient:** Aplicado.
-2.  **Resize:** 640x345 (Stretch/Fill com corte central).
-3.  **Grayscale:** Aplicado (O modelo foi treinado em escala de cinza).
+[João Victor Brandini](https://github.com/Stawyn) · [LinkedIn](https://www.linkedin.com/in/joaovictorbrandini/)
